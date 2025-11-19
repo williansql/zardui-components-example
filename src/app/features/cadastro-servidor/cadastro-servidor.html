@@ -1,0 +1,101 @@
+<form [formGroup]="form" (ngSubmit)="handleSubmit()" class="space-y-6 max-w-lg">
+      <!-- Name Fields Row -->
+      <div class="flex gap-4 items-start">
+        <z-form-field>
+          <label z-form-label zRequired for="firstName">Nome</label>
+          <z-form-control [errorMessage]="isFieldInvalid('firstName') ? 'Nom é obrigatório' : ''">
+            <input z-input id="firstName" type="text" placeholder="John" formControlName="firstName" />
+          </z-form-control>
+        </z-form-field>
+
+        <z-form-field>
+          <label z-form-label zRequired for="lastName">Sobrenome</label>
+          <z-form-control [errorMessage]="isFieldInvalid('lastName') ? 'Sobrenome é obrigatório' : ''">
+            <input z-input id="lastName" type="text" placeholder="Doe" formControlName="lastName" />
+          </z-form-control>
+        </z-form-field>
+      </div>
+
+      <!-- Email Field -->
+      <z-form-field>
+        <label z-form-label zRequired for="email">Email</label>
+        <z-form-control [errorMessage]="isFieldInvalid('email') ? getEmailError() : ''">
+          <input z-input id="email" type="email" placeholder="teste@email.com" formControlName="email" />
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Phone Field -->
+      <z-form-field>
+        <label z-form-label for="phone">Telefone</label>
+        <z-form-control helpText="Include country code if outside US">
+          <input z-input id="phone" type="tel" mask="(00) 0 0000-0000" placeholder="(00) 0 0000-0000" formControlName="phone" />
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Country Selector -->
+      <z-form-field>
+        <label z-form-label zRequired for="country">Sua localidade</label>
+        <z-form-control [errorMessage]="isFieldInvalid('country') ? 'Selecione um local' : ''">
+          <z-select id="country" formControlName="country" placeholder="Selecione o seu local">
+            @for (country of countries; track country.value) {
+              <z-select-item [zValue]="country.value">{{ country.label }}</z-select-item>
+            }
+          </z-select>
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Company Field -->
+      <z-form-field>
+        <label z-form-label for="company">Empresa</label>
+        <z-form-control helpText="Opcional: Onde você trabalha?">
+          <input z-input id="company" type="text" placeholder="Nome da empresa que você trabalha" formControlName="company" />
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Message Field -->
+      <z-form-field>
+        <label z-form-label for="message">Adicione uma mensagem</label>
+        <z-form-control
+          [errorMessage]="isFieldInvalid('message') ? 'Mensagem muito longa (max 500 caracteres)' : ''"
+          [helpText]="!isFieldInvalid('message') ? messageLength() + '/500 caracteres' : ''"
+        >
+          <textarea z-input id="message" rows="4" placeholder="Nos diga a sua queixa..." formControlName="message"></textarea>
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Newsletter Checkbox -->
+      <z-form-field>
+        <z-form-control helpText="Aguarde novas atualizações em novas features" class="flex flex-col">
+          <div class="flex items-center space-x-2">
+            <z-checkbox id="newsletter" formControlName="newsletter" />
+            <label z-form-label class="!mb-0" for="newsletter">Se inscreva no nosso muído</label>
+          </div>
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Terms Checkbox -->
+      <z-form-field>
+        <z-form-control [errorMessage]="isFieldInvalid('terms') ? 'Você aceita os termos e condições?' : ''" class="flex flex-col">
+          <div class="flex items-center space-x-2">
+            <z-checkbox id="terms" formControlName="terms" />
+            <label z-form-label class="!mb-0" zRequired for="terms">Eu aceito os termos e condições que não li</label>
+          </div>
+        </z-form-control>
+      </z-form-field>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-2 pt-4">
+        <button z-button zType="default" type="submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Submitting...' : 'Submit Form' }}
+        </button>
+        <button z-button zType="outline" type="button" (click)="resetForm()">Reset</button>
+      </div>
+
+      <!-- Success Message -->
+      @if (showSuccess()) {
+        <div class="p-4 bg-green-50 border border-green-200 rounded-md">
+          <z-form-message zType="success">✓ Inscrição realizada com sucesso, espero não te encontrar... 😊</z-form-message>
+        </div>
+      }
+    </form>
+<div>{{ this.form.value | json }}</div>
